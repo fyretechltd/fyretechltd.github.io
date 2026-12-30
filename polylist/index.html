@@ -1,0 +1,158 @@
+---
+layout: default
+title: PolyList
+description: PolyList is a calm to-do list for each day, on iPhone, iPad and Mac. No account, no subscription.
+# At launch, take the # off the next line and put in the App Store link. "Coming soon" then becomes a download button.
+# app_store: https://apps.apple.com/app/id0000000000
+---
+<style>
+/* This page only: no Fyre Tech header, so PolyList comes first. Wider than the text pages, in the middle of the window. */
+.site-header { display: none; }
+main { width: min(62rem, 100vw - 2rem); margin-left: 50%; transform: translateX(-50%); padding-top: 2rem; }
+main img { display: block; max-width: 100%; height: auto; }
+.intro { max-width: 36rem; margin: 0 auto 3rem; text-align: center; }
+.intro .app-icon { margin: 0 auto 1.25rem; }
+.intro h1 { margin-bottom: 0.5rem; font-size: 2.5rem; }
+.intro .lead { font-size: 1.25rem; line-height: 1.45; }
+.quiet { color: #555; }
+.button { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 0.75rem; background: #000; color: #fff; font-weight: 600; text-decoration: none; }
+.board { border-radius: 1.5rem; }
+.feature { display: grid; gap: 1.5rem; margin-top: 5rem; }
+.feature h2, .wide h2, .more h2 { margin: 0 0 0.5rem; font-size: 1.75rem; }
+.feature .quiet, .wide .quiet { font-size: 1.125rem; }
+.feature ul, .wide ul { margin: 0; padding-left: 1.2rem; }
+.feature li, .wide li, .more li { margin-bottom: 0.5rem; }
+.feature img { width: 100%; max-width: 22rem; margin: 0 auto; }
+.wide, .more { margin-top: 5rem; }
+.wide img { margin-top: 1.5rem; }
+.more { max-width: 36rem; margin-left: auto; margin-right: auto; }
+.more table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+.more th, .more td { padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid #ccc; text-align: left; vertical-align: top; }
+@media (min-width: 48rem) {
+  .feature { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 7rem; }
+  .feature:nth-of-type(even) img { order: -1; }
+  .wide, .more { margin-top: 7rem; }
+}
+</style>
+
+<header class="intro">
+  <img class="app-icon" src="/polylist/icon.png" alt="" width="96" height="96">
+  <h1>PolyList</h1>
+  <p class="lead">A calm to-do list for each day, on iPhone, iPad and Mac.</p>
+  {% if page.app_store %}
+  <p><a class="button" href="{{ page.app_store }}">Download on the App Store</a></p>
+  {% else %}
+  <p><strong>Coming soon to the App Store</strong></p>
+  {% endif %}
+  <p class="quiet">Free to use. No account, no ads, no subscription.</p>
+</header>
+
+<img class="board" src="/polylist/devices.jpg" width="1800" height="938" alt="PolyList on a MacBook, an iPad and an iPhone, all showing the same tasks for today.">
+
+<section class="feature">
+  <div>
+    <h2>Minimalist daily task list</h2>
+    <p class="quiet">One calm to-do list per day. Zero clutter.</p>
+    <ul>
+      <li>Swipe from day to day, or open the calendar to jump to any date.</li>
+      <li>Tick a task and it steps aside. Show Completed brings finished tasks back into view.</li>
+      <li>Hold and drag to put tasks in your own order.</li>
+      <li>Turn on Roll Over for a task, and if it’s unfinished it moves on to the next day.</li>
+    </ul>
+  </div>
+  <img class="board" loading="lazy" src="/polylist/today.jpg" width="800" height="1508" alt="Today’s list on iPhone: five tasks, each with its collection, time or checklist count underneath.">
+</section>
+
+<section class="feature">
+  <div>
+    <h2>Plan ahead, manage tasks</h2>
+    <p class="quiet">Schedule, reminders, repeats and checklists.</p>
+    <ul>
+      <li>Give a task a time and a duration, with a reminder at the time or before it.</li>
+      <li>Repeat it every day, on weekdays, every week or every month, with an end date if you want one.</li>
+      <li>Add a checklist inside a task. Auto Complete ticks the task off when every item is done.</li>
+      <li>Add notes to any task. Leave out whatever you don’t need.</li>
+    </ul>
+  </div>
+  <img class="board" loading="lazy" src="/polylist/plan.jpg" width="800" height="1508" alt="A task called Pack for the weekend, with a checklist, a time, a duration and a reminder 15 minutes before.">
+</section>
+
+<section class="feature">
+  <div>
+    <h2>Organise by collection</h2>
+    <p class="quiet">Group related tasks and plan for later.</p>
+    <ul>
+      <li>Collections such as Work, Home or Travel gather tasks from every day in one place.</li>
+      <li>Group a day’s list by collection to see what belongs together.</li>
+      <li>Later holds the tasks that have no date yet.</li>
+      <li>Select several tasks to move, repeat or delete them together.</li>
+    </ul>
+  </div>
+  <img class="board" loading="lazy" src="/polylist/collections.jpg" width="800" height="1508" alt="The Collections page: Health, Home, Ideas, Travel and Work, each with a coloured icon and how many tasks are done.">
+</section>
+
+<section class="feature">
+  <div>
+    <h2>Notes that stay in view</h2>
+    <p class="quiet">Simple sticky notes to remember.</p>
+    <ul>
+      <li>Write down the things that aren’t tasks: an idea, a gift to buy, what to ask Sam.</li>
+      <li>Four soft colours to tell them apart.</li>
+      <li>Put a note on your Home Screen with the Sticky Note widget.</li>
+    </ul>
+  </div>
+  <img class="board" loading="lazy" src="/polylist/notes.jpg" width="800" height="1508" alt="Four sticky notes in yellow, pink, green and blue.">
+</section>
+
+<section class="feature">
+  <div>
+    <h2>Widgets for quick access</h2>
+    <p class="quiet">Check today’s tasks right from your Home Screen.</p>
+    <ul>
+      <li>See a day’s tasks and tick them off without opening the app.</li>
+      <li>Follow your progress, or add a task with one tap.</li>
+      <li>Run a focus or break timer on the widget, with an alert when it ends.</li>
+      <li>Ask Siri to add a task, or to read out what’s left today.</li>
+    </ul>
+  </div>
+  <img class="board" loading="lazy" src="/polylist/widgets.jpg" width="800" height="1508" alt="PolyList’s widgets: task lists, progress rings, Quick Add, focus and break timers, and a sticky note.">
+</section>
+
+<section class="wide">
+  <h2>Syncs across your devices</h2>
+  <p class="quiet">iPhone, iPad and Mac. No account needed.</p>
+  <ul>
+    <li>Tasks, collections and notes sync free through your own iCloud, with nothing to sign up for.</li>
+    <li>On the Mac you see several days side by side, with a sidebar, menus and keyboard shortcuts.</li>
+    <li>It works offline, and catches up when you’re back online.</li>
+  </ul>
+  <img class="board" loading="lazy" src="/polylist/mac.jpg" width="1800" height="938" alt="PolyList on the Mac: a sidebar with collections, and four days side by side.">
+</section>
+
+<section class="more">
+  <h2>Private from the start</h2>
+  <p>Your tasks stay on your devices and in your own iCloud, where we can’t see them. There are no analytics, no tracking and no AI. You can export everything at any time. Read the <a href="/polylist/privacy/">privacy policy</a>.</p>
+</section>
+
+<section class="more">
+  <h2>Free, with one optional purchase</h2>
+  <p>Every task feature is free. PolyList Pro is a single payment, not a subscription. Buy it once and use it on your iPhone, iPad and Mac.</p>
+  <table>
+    <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Tasks, reminders, repeats, checklists</th><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr><th scope="row">Widgets and iCloud sync</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Collections</th><td>3</td><td>Unlimited, with colours and icons</td></tr>
+      <tr><th scope="row">Sticky notes</th><td>5</td><td>Unlimited</td></tr>
+      <tr><th scope="row">Themes</th><td>Ink</td><td>5 more, and your own custom theme</td></tr>
+      <tr><th scope="row">Backgrounds</th><td>No</td><td>Patterns, or your own photo</td></tr>
+    </tbody>
+  </table>
+  <p>Your tasks and notes are never locked, with or without Pro.</p>
+</section>
+
+<section class="more">
+  <h2>What you need</h2>
+  <p>An iPhone or iPad with iOS 18 or iPadOS 18, or a Mac with macOS 15, or later.</p>
+  <p><a href="/polylist/support/">Support</a> · <a href="/polylist/privacy/">Privacy policy</a></p>
+</section>
