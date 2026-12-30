@@ -167,8 +167,55 @@ a:hover {
   list-style: none;
 }
 
-.projects h3 {
-  margin-top: 2.5rem;
+.card {
+  margin-top: 2rem;
+  border: 1px solid #000;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid #000;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card-title img {
+  flex: none;
+  border-radius: 22%;
+}
+
+.card-title h3 {
+  margin: 0;
+}
+
+.card-title p {
+  margin: 0;
+}
+
+.card-body ul {
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.card-meta {
+  font-size: 0.875rem;
+}
+
+.card-body > :last-child {
+  margin-bottom: 0;
 }
 
 /* App pages */
