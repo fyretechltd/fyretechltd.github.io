@@ -3,3 +3,7 @@
 # - name: My App
 #   description: One-line description.
 #   url: /my-app/
+
+- name: PolyList
+  description: A calm to-do list for each day, on iPhone, iPad and Mac. Coming soon.
+  url: /polylist/
