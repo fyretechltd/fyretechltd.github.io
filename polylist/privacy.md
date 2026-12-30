@@ -72,4 +72,4 @@ If this policy changes, we'll update this page and the date at the top.
 
 Fyre Tech Ltd, company number 14571235, registered in England and Wales.
 
-[About PolyList](/polylist/) · [Support](/polylist/support/)
+[About PolyList](/polylist/) · [Support](/polylist/support/) · [Terms](/polylist/terms/)
