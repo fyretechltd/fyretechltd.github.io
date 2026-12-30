@@ -169,16 +169,15 @@ a:hover {
 
 .card {
   margin-top: 2rem;
-  border: 1px solid #000;
   border-radius: 1rem;
   overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 .card-image {
   display: block;
   width: 100%;
   height: auto;
-  border-bottom: 1px solid #000;
 }
 
 .card-body {
