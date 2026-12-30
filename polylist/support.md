@@ -64,4 +64,4 @@ Do both of these:
 
 This can't be undone, so export your data first if you may want it.
 
-[About PolyList](/polylist/) · [Privacy policy](/polylist/privacy/)
+[About PolyList](/polylist/) · [Privacy policy](/polylist/privacy/) · [Terms](/polylist/terms/)
