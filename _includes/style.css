@@ -50,6 +50,11 @@ body {
   display: block;
 }
 
+.site-name .brand-icon {
+  border-radius: 22%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
 .menu summary {
   display: flex;
   align-items: center;

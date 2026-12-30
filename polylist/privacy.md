@@ -3,6 +3,9 @@ layout: default
 title: PolyList privacy policy
 description: How PolyList handles your data. We don't collect any.
 permalink: /polylist/privacy/
+brand_name: PolyList
+brand_url: /polylist/
+brand_icon: /polylist/icon.png
 ---
 
 # PolyList privacy policy

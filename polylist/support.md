@@ -3,6 +3,9 @@ layout: default
 title: PolyList support
 description: Help with PolyList, the daily to-do list for iPhone, iPad and Mac.
 permalink: /polylist/support/
+brand_name: PolyList
+brand_url: /polylist/
+brand_icon: /polylist/icon.png
 ---
 
 # PolyList support
