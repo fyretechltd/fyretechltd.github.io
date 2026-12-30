@@ -3,7 +3,27 @@
 # - name: My App
 #   description: One-line description.
 #   url: /my-app/
+#   icon: /my-app/icon.png              # optional
+#   image: /my-app/cover.jpg            # optional, wide image for the card
+#   image_alt: What the image shows.    # needed if image is set
+#   image_width: 1800                   # optional, the image's size in pixels
+#   image_height: 938
+#   platforms: iPhone, iPad and Mac     # optional
+#   status: Coming soon                 # optional
+#   details:                            # optional, short points
+#     - First point.
 
 - name: PolyList
-  description: A calm to-do list for each day, on iPhone, iPad and Mac. Coming soon.
+  description: A calm to-do list for each day.
   url: /polylist/
+  icon: /polylist/icon.png
+  image: /polylist/devices.jpg
+  image_alt: PolyList on a MacBook, an iPad and an iPhone, all showing the same tasks for today.
+  image_width: 1800
+  image_height: 938
+  platforms: iPhone, iPad and Mac
+  status: Coming soon to the App Store
+  details:
+    - One calm list per day, with reminders, repeats and checklists.
+    - Syncs through your own iCloud. No account needed.
+    - Free to use, with an optional one-time Pro purchase.
