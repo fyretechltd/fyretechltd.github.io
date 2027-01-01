@@ -1,182 +1,260 @@
 ---
 layout: default
 title: PolyList
-tab_title: "PolyList: Daily To-Do List"
-description: PolyList is a calm to-do list for each day, on iPhone, iPad and Mac. No account, no subscription.
-# At launch, take the # off the next line and put in the App Store link. "Coming soon" then becomes a download button.
+description: PolyList is a calm to-do list for each day, on iPhone, iPad, Mac and Android. No account, no subscription.
+# At launch, take the # off the next line and put in the App Store link. "Coming soon" then becomes a download link.
 # app_store: https://apps.apple.com/app/id0000000000
+# The same for Android, once it's on Google Play.
+# google_play: https://play.google.com/store/apps/details?id=com.fyretech.polylist
 ---
 <style>
-/* This page only: no Fyre Tech header, so PolyList comes first. Wider than the text pages, in the middle of the window. */
+/* This page only: wider than the text pages, without the Fyre Tech header. Blue is Apple and green is Android all the way down. */
 .site-header { display: none; }
-main { width: min(62rem, 100vw - 2rem); margin-left: 50%; transform: translateX(-50%); padding-top: 2rem; }
-main img { display: block; max-width: 100%; height: auto; }
-.intro { max-width: 36rem; margin: 0 auto 3rem; text-align: center; }
-.intro .app-icon { margin: 0 auto 1.25rem; }
-.intro h1 { margin-bottom: 0.5rem; font-size: 2.5rem; }
-.intro .lead { font-size: 1.25rem; line-height: 1.45; }
-.quiet { color: #555; }
-.button { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 0.75rem; background: #000; color: #fff; font-weight: 600; text-decoration: none; }
-.board { border-radius: 1.5rem; }
-.hero { display: grid; gap: 2rem; }
-.hero .intro { margin: 0 auto; }
-.demo { display: grid; gap: 1.5rem; margin-top: 5rem; }
-.demo video { display: block; width: 100%; height: auto; }
-.demo h2 { margin: 0 0 0.5rem; font-size: 1.75rem; }
-.demo .quiet { font-size: 1.125rem; }
-.feature { display: grid; gap: 1.5rem; margin-top: 5rem; }
-.feature h2, .wide h2, .more h2 { margin: 0 0 0.5rem; font-size: 1.75rem; }
-.feature .quiet, .wide .quiet { font-size: 1.125rem; }
-.feature ul, .wide ul { margin: 0; padding-left: 1.2rem; }
-.feature li, .wide li, .more li { margin-bottom: 0.5rem; }
-.feature img { width: 100%; max-width: 22rem; margin: 0 auto; }
-.wide, .more { margin-top: 5rem; }
-.wide img { margin-top: 1.5rem; }
-.more { max-width: 36rem; margin-left: auto; margin-right: auto; }
-.more table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
-.more th, .more td { padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid #ccc; text-align: left; vertical-align: top; }
-@media (min-width: 48rem) {
-  .hero { grid-template-columns: 2fr 3fr; gap: 3rem; align-items: center; }
-  .hero .intro { margin: 0; text-align: left; }
-  .hero .intro .app-icon { margin: 0 0 1.25rem; }
-  .demo { grid-template-columns: 3fr 2fr; gap: 3rem; align-items: center; margin-top: 7rem; }
-  .feature { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 7rem; }
-  .feature:nth-of-type(even) img { order: -1; }
-  .wide, .more { margin-top: 7rem; }
+main { width: min(68rem, 100vw - 2rem); margin-left: 50%; transform: translateX(-50%); padding: 3rem 0; --yellow: #fbf1bd; --pink: #f8e3e9; --green: #ddf0e1; --blue: #deeaf7; }
+main img, main video { display: block; width: 100%; height: auto; }
+main h1, main h2, main h3, main p, main ul, main figure { margin: 0; }
+main h2, main h3, main .about, main .done { text-wrap: balance; }
+main h2 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; }
+main h3 { font-size: 1.25rem; }
+main li { margin-bottom: 0.4rem; }
+main .about { margin-top: 0.75rem; font-size: 1.125rem; line-height: 1.5; }
+
+/* Screens in a pair are the same size and peek out of the edge of their tile, with the device's name beside them. */
+main figcaption, main .on { width: max-content; margin: 0 auto 0.9rem; padding: 0.3rem 0.95rem; border-radius: 2rem; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.apple { background: #c5dcf4; }
+.android { background: #c3e6cb; }
+.phone img, .tablet img, .mac img { box-sizing: border-box; border: 0.4rem solid #fff; border-bottom: 0; border-radius: 1.75rem 1.75rem 0 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 0.5rem 2rem rgba(0, 0, 0, 0.14); }
+.tablet img, .mac img { border-radius: 1.1rem 1.1rem 0 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.9rem, 3vw, 2rem); }
+.low img { aspect-ratio: 600 / 760; object-fit: cover; object-position: top; }
+.low .android + img { border-top-width: 1.5rem; }
+.high figure { display: flex; flex-direction: column; }
+main .high figcaption { order: 2; margin: 1.1rem auto 0; }
+.high img { border: 0.4rem solid #fff; border-top: 0; border-radius: 0 0 1.75rem 1.75rem; }
+
+.top { display: grid; gap: 3rem; }
+.stage { box-sizing: border-box; padding: 2.25rem clamp(1.25rem, 5vw, 2.5rem) 0; border-radius: 1.75rem; background: #f5f5f7; overflow: hidden; }
+main .high { padding-top: 0; padding-bottom: 2.25rem; }
+main .whole { padding-bottom: 2.5rem; }
+.yellow { background: var(--yellow); }
+.pink { background: var(--pink); }
+.green { background: var(--green); }
+.blue { background: var(--blue); }
+.name { display: flex; align-items: center; gap: 1.25rem; }
+.name img { flex: none; width: clamp(5rem, 9vw, 7.5rem); border-radius: 22%; box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.14); }
+.name h1 { font-size: clamp(3rem, 1.5rem + 6vw, 5.5rem); line-height: 1; letter-spacing: -0.04em; }
+main .tagline { margin-top: 1.5rem; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.3; }
+.sticky { padding: 1.25rem 1.25rem 2.25rem; box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.13); }
+.stores { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 2.25rem; }
+.stores .sticky { flex: 1 1 9rem; max-width: 15rem; }
+.stores .apple { transform: rotate(-2.5deg); }
+.stores .android { transform: rotate(2deg); }
+.stores a, .stores strong { display: block; font-size: 1.25rem; line-height: 1.25; font-weight: 700; }
+.stores span { display: block; margin-top: 0.4rem; }
+
+/* Each feature has a row to itself, its words on white, and plenty of room before the next. */
+.row, .part { margin-top: 6.5rem; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+main .row .about, main .part > .about { max-width: 38rem; margin-top: 1rem; font-size: 1.25rem; }
+.pinned { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; width: 100%; max-width: 28rem; justify-self: center; }
+.pinned .sticky { min-height: 8.5rem; font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+.pinned :nth-child(1) { background: #fbf1bd; transform: rotate(-3deg); }
+.pinned :nth-child(2) { background: #f6d6e0; transform: rotate(2deg); }
+.pinned :nth-child(3) { background: #cdebd4; transform: rotate(1.5deg); }
+.pinned :nth-child(4) { background: #cfe2f6; transform: rotate(-2deg); }
+.widgets { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 0.75rem; }
+.widgets figcaption, .widgets figcaption + img { grid-column: span 2; }
+main .widgets figcaption { margin-bottom: 0.15rem; }
+.widgets img { border-radius: 18%; box-shadow: 0 0.5rem 1.4rem rgba(0, 0, 0, 0.12); }
+.widgets .apple + img { border-radius: 8% / 18.3%; }
+.widgets .android + img { border-radius: 8% / 8.4%; }
+
+.films, .tablets, .pay { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 2.5rem; }
+.films video { overflow: hidden; border-radius: 1.25rem; }
+main .done { columns: 20rem; column-gap: 3rem; margin-top: 2rem; padding: 0; list-style: none; }
+.done li { display: flex; gap: 0.85rem; margin: 0; padding: 0.7rem 0; break-inside: avoid; }
+.done svg { flex: none; width: 1.6rem; height: 1.6rem; margin-top: 0.05rem; }
+.wide { margin-top: 2.5rem; }
+.homes { display: grid; gap: 2rem; margin-top: 2.5rem; }
+main .pay + .about { margin-top: 1.5rem; }
+main .facts .on { margin-left: 0; }
+.facts { padding: 2rem; border-radius: 1.75rem; }
+.facts ul { padding-left: 1.2rem; font-size: 1.125rem; }
+.pay > div { padding: 2rem; border-radius: 1.75rem; background: var(--yellow); }
+.pay > div + div { background: var(--pink); }
+main .pay ul { margin-top: 1rem; padding-left: 1.2rem; }
+main .links { margin-top: 4rem; text-align: center; }
+
+@media (min-width: 56rem) {
+  .top { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .row, .part { margin-top: 10rem; }
+  .row { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .flip > :first-child { order: 1; }
+  .films, .tablets, .homes, .pay { grid-template-columns: 1fr 1fr; }
+  .wide { padding: 3rem 3.5rem 0; }
+  .pay > div, .facts { padding: 2.5rem; }
 }
 </style>
 
-<div class="hero">
-<header class="intro">
-  <img class="app-icon" src="/polylist/icon.png" alt="" width="96" height="96">
-  <h1>PolyList</h1>
-  <p class="lead">A calm to-do list for each day, on iPhone, iPad and Mac.</p>
-  {% if page.app_store %}
-  <p><a class="button" href="{{ page.app_store }}">Download on the App Store</a></p>
-  {% else %}
-  <p><strong>Coming soon to the App Store</strong></p>
-  {% endif %}
-  <p class="quiet">Free to use. No account, no ads, no subscription.</p>
+<header class="top">
+  <div>
+    <div class="name"><img src="/polylist/icon.png" alt="" width="120" height="120"><h1>PolyList</h1></div>
+    <p class="tagline">Daily tasks, reminders and notes.<br>A calm to-do list for each day.</p>
+    <div class="stores">
+      <p class="sticky apple">{% if page.app_store %}<a href="{{ page.app_store }}">Download on the App Store</a>{% else %}<strong>Coming soon to the App Store</strong>{% endif %}<span>iPhone, iPad and Mac</span></p>
+      <p class="sticky android">{% if page.google_play %}<a href="{{ page.google_play }}">Get it on Google Play</a>{% else %}<strong>Coming soon to Google Play</strong>{% endif %}<span>Android phones and tablets</span></p>
+    </div>
+  </div>
+  <div class="pair low stage">
+    <figure class="phone"><figcaption class="apple">iPhone</figcaption><img src="/polylist/iphone-today.jpg" width="600" height="760" alt="Today’s list on an iPhone: five tasks, each with its collection, time or checklist count underneath."></figure>
+    <figure class="phone"><figcaption class="android">Android</figcaption><img src="/polylist/android-today.jpg" width="600" height="760" alt="The same list on an Android phone."></figure>
+  </div>
 </header>
 
-<img class="board" src="/polylist/devices.jpg" width="1800" height="938" alt="PolyList on a MacBook, an iPad and an iPhone, all showing the same tasks for today.">
-</div>
-
-<div class="demo">
-  <video class="board" controls preload="none" playsinline poster="/polylist/press/video-poster.jpg" width="1920" height="1080" src="/polylist/press/PolyList-demo.mp4" aria-label="A 78 second video of PolyList with music and on-screen captions: ticking off tasks, swiping between days, adding a task, checklists, collections, Later, sticky notes, widgets, themes, and the app on iPhone, iPad and Mac.">
-    <a href="/polylist/press/PolyList-demo.mp4">Watch the video</a>
-  </video>
+<section class="row">
   <div>
-    <h2>Watch it in use</h2>
-    <p class="quiet">Ticking off tasks, swiping between days, checklists, collections, notes, widgets and themes, on iPhone, iPad and Mac.</p>
-    <p class="quiet">78 seconds, with music.</p>
+    <h2>As much plan as you need</h2>
+    <p class="about">Add a time, a reminder, a repeat or a checklist. Or don’t.</p>
   </div>
-</div>
-
-<section class="feature">
-  <div>
-    <h2>Minimalist daily task list</h2>
-    <p class="quiet">One calm to-do list per day. Zero clutter.</p>
-    <ul>
-      <li>Swipe from day to day, or open the calendar to jump to any date.</li>
-      <li>Tick a task and it steps aside. Show Completed brings finished tasks back into view.</li>
-      <li>Hold and drag to put tasks in your own order.</li>
-      <li>Turn on Roll Over for a task, and if it’s unfinished it moves on to the next day.</li>
-    </ul>
+  <div class="pair stage high yellow">
+    <figure class="phone"><figcaption class="apple">iPhone</figcaption><img loading="lazy" src="/polylist/iphone-task.jpg" width="600" height="864" alt="A task called Pack for the weekend on an iPhone, with a checklist, a time, a duration and a reminder."></figure>
+    <figure class="phone"><figcaption class="android">Android</figcaption><img loading="lazy" src="/polylist/android-task.jpg" width="600" height="864" alt="The same task on an Android phone."></figure>
   </div>
-  <img class="board" loading="lazy" src="/polylist/today.jpg" width="800" height="1508" alt="Today’s list on iPhone: five tasks, each with its collection, time or checklist count underneath.">
 </section>
 
-<section class="feature">
+<section class="row flip">
   <div>
-    <h2>Plan ahead, manage tasks</h2>
-    <p class="quiet">Schedule, reminders, repeats and checklists.</p>
-    <ul>
-      <li>Give a task a time and a duration, with a reminder at the time or before it.</li>
-      <li>Repeat it every day, on weekdays, every week or every month, with an end date if you want one.</li>
-      <li>Add a checklist inside a task. Auto Complete ticks the task off when every item is done.</li>
-      <li>Add notes to any task. Leave out whatever you don’t need.</li>
-    </ul>
+    <h2>A place for every part of life</h2>
+    <p class="about">Collections gather tasks from every day in one place: Work, Home, Travel, or whatever you need. Tasks without a date wait in Later.</p>
   </div>
-  <img class="board" loading="lazy" src="/polylist/plan.jpg" width="800" height="1508" alt="A task called Pack for the weekend, with a checklist, a time, a duration and a reminder 15 minutes before.">
+  <div class="pair low stage pink">
+    <figure class="phone"><figcaption class="apple">iPhone</figcaption><img loading="lazy" src="/polylist/iphone-collections.jpg" width="600" height="760" alt="Collections on an iPhone: Health, Home, Ideas, Travel and Work."></figure>
+    <figure class="phone"><figcaption class="android">Android</figcaption><img loading="lazy" src="/polylist/android-collections.jpg" width="600" height="760" alt="The same collections on an Android phone."></figure>
+  </div>
 </section>
 
-<section class="feature">
+<section class="row">
   <div>
-    <h2>Organise by collection</h2>
-    <p class="quiet">Group related tasks and plan for later.</p>
-    <ul>
-      <li>Collections such as Work, Home or Travel gather tasks from every day in one place.</li>
-      <li>Group a day’s list by collection to see what belongs together.</li>
-      <li>Later holds the tasks that have no date yet.</li>
-      <li>Select several tasks to move, repeat or delete them together.</li>
-    </ul>
+    <h2>Some things aren’t tasks</h2>
+    <p class="about">A gift idea, a question for later, the night the bins go out. Put it on a sticky note instead.</p>
   </div>
-  <img class="board" loading="lazy" src="/polylist/collections.jpg" width="800" height="1508" alt="The Collections page: Health, Home, Ideas, Travel and Work, each with a coloured icon and how many tasks are done.">
+  <div class="pinned" aria-hidden="true">
+    <p class="sticky">Ask Sam about the trip</p><p class="sticky">Drink more water</p><p class="sticky">Gift idea: a good umbrella</p><p class="sticky">Bins out Tuesday night</p>
+  </div>
 </section>
 
-<section class="feature">
+<section class="row flip">
   <div>
-    <h2>Notes that stay in view</h2>
-    <p class="quiet">Simple sticky notes to remember.</p>
-    <ul>
-      <li>Write down the things that aren’t tasks: an idea, a gift to buy, what to ask Sam.</li>
-      <li>Four soft colours to tell them apart.</li>
-      <li>Put a note on your Home Screen with the Sticky Note widget.</li>
-    </ul>
+    <h2>Tick it off from your home screen</h2>
+    <p class="about">Widgets for your tasks, your progress and your notes, and timers for focus and breaks.</p>
   </div>
-  <img class="board" loading="lazy" src="/polylist/notes.jpg" width="800" height="1508" alt="Four sticky notes in yellow, pink, green and blue.">
+  <div class="pair stage whole green">
+    <figure class="widgets">
+      <figcaption class="apple">iPhone</figcaption>
+      <img loading="lazy" src="/polylist/iphone-widget-tasks.jpg" width="630" height="275" alt="The task list widget on iPhone, with today’s tasks.">
+      <img loading="lazy" src="/polylist/iphone-widget-progress.jpg" width="309" height="309" alt="The progress widget on iPhone: 1 of 6 done.">
+      <img loading="lazy" src="/polylist/iphone-widget-break.jpg" width="309" height="309" alt="The break timer widget on iPhone: 15 minutes.">
+    </figure>
+    <figure class="widgets">
+      <figcaption class="android">Android</figcaption>
+      <img loading="lazy" src="/polylist/android-widget-tasks.jpg" width="640" height="610" alt="The Tasks widget on Android, with today’s tasks.">
+    </figure>
+  </div>
 </section>
 
-<section class="feature">
-  <div>
-    <h2>Widgets for quick access</h2>
-    <p class="quiet">Check today’s tasks right from your Home Screen.</p>
-    <ul>
-      <li>See a day’s tasks and tick them off without opening the app.</li>
-      <li>Follow your progress, or add a task with one tap.</li>
-      <li>Run a focus or break timer on the widget, with an alert when it ends.</li>
-      <li>Ask Siri to add a task, or to read out what’s left today.</li>
-    </ul>
+<section class="part">
+  <h2>See it in use</h2>
+  <div class="films">
+    <div>
+      <p class="on apple">iPhone, iPad and Mac</p>
+      <video controls preload="none" playsinline poster="/polylist/press/video-poster.jpg" width="1920" height="1080" src="/polylist/press/PolyList-demo.mp4" aria-label="A 78 second video of PolyList on iPhone, iPad and Mac, with music and on-screen captions."><a href="/polylist/press/PolyList-demo.mp4">Watch the iPhone, iPad and Mac video</a></video>
+    </div>
+    <div>
+      <p class="on android">Android</p>
+      <video controls preload="none" playsinline poster="/polylist/press/android-poster.jpg" width="1920" height="1080" src="/polylist/press/PolyList-android-demo.mp4" aria-label="A 78 second video of PolyList on Android, with music and on-screen captions."><a href="/polylist/press/PolyList-android-demo.mp4">Watch the Android video</a></video>
+    </div>
   </div>
-  <img class="board" loading="lazy" src="/polylist/widgets.jpg" width="800" height="1508" alt="PolyList’s widgets: task lists, progress rings, Quick Add, focus and break timers, and a sticky note.">
 </section>
 
-<section class="wide">
-  <h2>Syncs across your devices</h2>
-  <p class="quiet">iPhone, iPad and Mac. No account needed.</p>
-  <ul>
-    <li>Tasks, collections and notes sync free through your own iCloud, with nothing to sign up for.</li>
-    <li>On the Mac you see several days side by side, with a sidebar, menus and keyboard shortcuts.</li>
-    <li>It works offline, and catches up when you’re back online.</li>
+<section class="part">
+  <h2>Already ticked off</h2>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="tick" viewBox="0 0 24 24"><path d="M12 1.5 21 6.75v10.5L12 22.5 3 17.25V6.75z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8 12.2 2.8 2.8L16 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+  <ul class="done">
+    <li><svg style="color: #007aff" aria-hidden="true"><use href="#tick"/></svg>No account to make</li>
+    <li><svg style="color: #d6336c" aria-hidden="true"><use href="#tick"/></svg>No ads</li>
+    <li><svg style="color: #248a3d" aria-hidden="true"><use href="#tick"/></svg>No tracking, no analytics, no AI</li>
+    <li><svg style="color: #8944ab" aria-hidden="true"><use href="#tick"/></svg>No subscription</li>
+    <li><svg style="color: #0e7c86" aria-hidden="true"><use href="#tick"/></svg>Works offline</li>
+    <li><svg style="color: #007aff" aria-hidden="true"><use href="#tick"/></svg>Export everything at any time</li>
+    <li><svg style="color: #d6336c" aria-hidden="true"><use href="#tick"/></svg>Reminders at the time, or before it</li>
+    <li><svg style="color: #248a3d" aria-hidden="true"><use href="#tick"/></svg>Repeats every day, on weekdays, weekly or monthly</li>
+    <li><svg style="color: #8944ab" aria-hidden="true"><use href="#tick"/></svg>Checklists that can complete the task for you</li>
+    <li><svg style="color: #0e7c86" aria-hidden="true"><use href="#tick"/></svg>Unfinished tasks can roll over to the next day</li>
+    <li><svg style="color: #007aff" aria-hidden="true"><use href="#tick"/></svg>Move, repeat or delete several tasks together</li>
+    <li><svg style="color: #d6336c" aria-hidden="true"><use href="#tick"/></svg>A calendar to jump to any day</li>
   </ul>
-  <img class="board" loading="lazy" src="/polylist/mac.jpg" width="1800" height="938" alt="PolyList on the Mac: a sidebar with collections, and four days side by side.">
 </section>
 
-<section class="more">
-  <h2>Private from the start</h2>
-  <p>Your tasks stay on your devices and in your own iCloud, where we can’t see them. There are no analytics, no tracking and no AI. You can export everything at any time. Read the <a href="/polylist/privacy/">privacy policy</a>.</p>
+<section class="part">
+  <h2>On the Mac, several days at once</h2>
+  <p class="about">Your collections in a sidebar, your days side by side, and the menus and keyboard shortcuts you’d expect.</p>
+  <div class="stage blue wide">
+    <figure class="mac"><figcaption class="apple">Mac</figcaption><img loading="lazy" src="/polylist/mac-window.jpg" width="2000" height="860" alt="PolyList on the Mac: a sidebar with collections, and four days side by side."></figure>
+  </div>
 </section>
 
-<section class="more">
-  <h2>Free, with one optional purchase</h2>
-  <p>Every task feature is free. PolyList Pro is a single payment, not a subscription. Buy it once and use it on your iPhone, iPad and Mac.</p>
-  <table>
-    <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Tasks, reminders, repeats, checklists</th><td>Unlimited</td><td>Unlimited</td></tr>
-      <tr><th scope="row">Widgets and iCloud sync</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Collections</th><td>3</td><td>Unlimited, with colours and icons</td></tr>
-      <tr><th scope="row">Sticky notes</th><td>5</td><td>Unlimited</td></tr>
-      <tr><th scope="row">Themes</th><td>Ink</td><td>5 more, and your own custom theme</td></tr>
-      <tr><th scope="row">Backgrounds</th><td>No</td><td>Patterns, or your own photo</td></tr>
-    </tbody>
-  </table>
-  <p>Your tasks and notes are never locked, with or without Pro.</p>
+<section class="part">
+  <h2>On a tablet, a task beside your list</h2>
+  <p class="about">Open a task without losing sight of the day it belongs to.</p>
+  <div class="tablets">
+    <div class="stage blue">
+      <figure class="tablet"><figcaption class="apple">iPad</figcaption><img loading="lazy" src="/polylist/ipad.jpg" width="1400" height="752" alt="PolyList on an iPad: a task open beside the list."></figure>
+    </div>
+    <div class="stage green">
+      <figure class="tablet"><figcaption class="android">Android tablet</figcaption><img loading="lazy" src="/polylist/android-tablet.jpg" width="1400" height="752" alt="PolyList on an Android tablet: the same task open beside the list."></figure>
+    </div>
+  </div>
 </section>
 
-<section class="more">
-  <h2>What you need</h2>
-  <p>An iPhone or iPad with iOS 18 or iPadOS 18, or a Mac with macOS 15, or later.</p>
+<section class="part">
+  <h2>At home on each</h2>
+  <p class="about">The Android app doesn’t sync with the iPhone, iPad and Mac apps. To move to Android, export your tasks from one of them and open the file there.</p>
+  <div class="homes">
+    <div class="facts blue">
+      <p class="on apple">iPhone, iPad and Mac</p>
+      <ul>
+        <li>Tasks, collections and notes sync free through your own iCloud.</li>
+        <li>Ask Siri to add a task, or to read out what’s left today.</li>
+        <li>Needs iOS 18, iPadOS 18 or macOS 15, or later.</li>
+      </ul>
+    </div>
+    <div class="facts green">
+      <p class="on android">Android phones and tablets</p>
+      <ul>
+        <li>Android can back up your tasks to your own Google Account, or you can save a backup file yourself.</li>
+        <li>A New Task tile for Quick Settings.</li>
+        <li>Needs Android 10 or later.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Free, or Pro once</h2>
+  <div class="pay">
+    <div>
+      <h3>Free</h3>
+      <ul><li>Every task feature, and every widget</li><li>iCloud sync, or Android backup</li><li>3 collections</li><li>5 sticky notes</li><li>The Ink theme</li></ul>
+    </div>
+    <div>
+      <h3>PolyList Pro</h3>
+      <ul><li>Unlimited collections, with colours and icons</li><li>Unlimited sticky notes</li><li>5 more themes, and your own custom theme</li><li>Patterns or your own photo as a background</li><li>A single payment, not a subscription</li></ul>
+    </div>
+  </div>
+  <p class="about">Buy Pro once from Apple for your iPhone, iPad and Mac, or once from Google Play for your Android phone and tablet. The two are sold separately. Your tasks and notes are never locked, with or without Pro.</p>
+</section>
+
+<footer class="links">
   <p><a href="/polylist/support/">Support</a> · <a href="/polylist/privacy/">Privacy policy</a> · <a href="/polylist/terms/">Terms</a> · <a href="/polylist/press/">Press&nbsp;kit</a></p>
-</section>
+  <p><small>Android and Google Play are trademarks of Google LLC.</small></p>
+</footer>
