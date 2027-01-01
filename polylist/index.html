@@ -18,6 +18,12 @@ main img { display: block; max-width: 100%; height: auto; }
 .quiet { color: #555; }
 .button { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 0.75rem; background: #000; color: #fff; font-weight: 600; text-decoration: none; }
 .board { border-radius: 1.5rem; }
+.hero { display: grid; gap: 2rem; }
+.hero .intro { margin: 0 auto; }
+.demo { display: grid; gap: 1.5rem; margin-top: 5rem; }
+.demo video { display: block; width: 100%; height: auto; }
+.demo h2 { margin: 0 0 0.5rem; font-size: 1.75rem; }
+.demo .quiet { font-size: 1.125rem; }
 .feature { display: grid; gap: 1.5rem; margin-top: 5rem; }
 .feature h2, .wide h2, .more h2 { margin: 0 0 0.5rem; font-size: 1.75rem; }
 .feature .quiet, .wide .quiet { font-size: 1.125rem; }
@@ -30,12 +36,17 @@ main img { display: block; max-width: 100%; height: auto; }
 .more table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
 .more th, .more td { padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid #ccc; text-align: left; vertical-align: top; }
 @media (min-width: 48rem) {
+  .hero { grid-template-columns: 2fr 3fr; gap: 3rem; align-items: center; }
+  .hero .intro { margin: 0; text-align: left; }
+  .hero .intro .app-icon { margin: 0 0 1.25rem; }
+  .demo { grid-template-columns: 3fr 2fr; gap: 3rem; align-items: center; margin-top: 7rem; }
   .feature { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 7rem; }
   .feature:nth-of-type(even) img { order: -1; }
   .wide, .more { margin-top: 7rem; }
 }
 </style>
 
+<div class="hero">
 <header class="intro">
   <img class="app-icon" src="/polylist/icon.png" alt="" width="96" height="96">
   <h1>PolyList</h1>
@@ -49,6 +60,18 @@ main img { display: block; max-width: 100%; height: auto; }
 </header>
 
 <img class="board" src="/polylist/devices.jpg" width="1800" height="938" alt="PolyList on a MacBook, an iPad and an iPhone, all showing the same tasks for today.">
+</div>
+
+<div class="demo">
+  <video class="board" controls preload="none" playsinline poster="/polylist/press/video-poster.jpg" width="1920" height="1080" src="/polylist/press/PolyList-demo.mp4" aria-label="A 78 second video of PolyList with music and on-screen captions: ticking off tasks, swiping between days, adding a task, checklists, collections, Later, sticky notes, widgets, themes, and the app on iPhone, iPad and Mac.">
+    <a href="/polylist/press/PolyList-demo.mp4">Watch the video</a>
+  </video>
+  <div>
+    <h2>Watch it in use</h2>
+    <p class="quiet">Ticking off tasks, swiping between days, checklists, collections, notes, widgets and themes, on iPhone, iPad and Mac.</p>
+    <p class="quiet">78 seconds, with music.</p>
+  </div>
+</div>
 
 <section class="feature">
   <div>
@@ -155,5 +178,5 @@ main img { display: block; max-width: 100%; height: auto; }
 <section class="more">
   <h2>What you need</h2>
   <p>An iPhone or iPad with iOS 18 or iPadOS 18, or a Mac with macOS 15, or later.</p>
-  <p><a href="/polylist/support/">Support</a> · <a href="/polylist/privacy/">Privacy policy</a> · <a href="/polylist/terms/">Terms</a></p>
+  <p><a href="/polylist/support/">Support</a> · <a href="/polylist/privacy/">Privacy policy</a> · <a href="/polylist/terms/">Terms</a> · <a href="/polylist/press/">Press&nbsp;kit</a></p>
 </section>
