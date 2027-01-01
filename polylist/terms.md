@@ -10,13 +10,15 @@ brand_icon: /polylist/icon.png
 
 # PolyList terms
 
-Last updated: 30 December 2026
+Last updated: 1 January 2027
 
-These terms cover the PolyList app on iPhone, iPad and Mac, and PolyList Pro.
+These terms cover the PolyList app on iPhone, iPad, Mac and Android, and PolyList Pro.
 
 ## Licence
 
-PolyList is licensed to you under Apple's [standard licence agreement for apps](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). That agreement is between you and us, Fyre Tech Ltd. This page explains how PolyList Pro and your data work alongside it. If the two ever differ, Apple's standard agreement applies.
+**On iPhone, iPad and Mac:** PolyList is licensed to you under Apple's [standard licence agreement for apps](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). That agreement is between you and us, Fyre Tech Ltd. This page explains how PolyList Pro and your data work alongside it. If the two ever differ, Apple's standard agreement applies.
+
+**On Android:** we, Fyre Tech Ltd, give you a licence to install and use PolyList on your Android devices for as long as you like. Please don't sell or redistribute the app, or copy or take it apart except where the law allows it. Google Play's own terms apply too. If they ever differ from this page, Google Play's terms apply.
 
 ## The free version
 
@@ -26,16 +28,23 @@ PolyList is free to download and use. The free version has a limit on the number
 
 - Pro is one payment. It isn't a subscription and doesn't renew.
 - The price is shown in the app before you buy, in your own currency.
-- Pro works on every iPhone, iPad and Mac where you use the Apple Account you bought it with. To unlock it on another device, choose Restore Purchases.
+- **Bought from Apple:** Pro works on every iPhone, iPad and Mac where you use the Apple Account you bought it with.
+- **Bought from Google Play:** Pro works on every Android phone and tablet where you use the Google Account you bought it with.
+- To unlock Pro on another device, choose Restore Purchases.
+- Apple and Google sell Pro separately. Buying it from one doesn't unlock it on the other.
 - Your tasks and notes are never locked, with or without Pro.
 
 ## Payment and refunds
 
-Apple takes the payment and handles refunds. To ask for one, go to [reportaproblem.apple.com](https://reportaproblem.apple.com). If a purchase is refunded, Pro is locked again. You keep the tasks, collections and notes you already have.
+**On iPhone, iPad and Mac:** Apple takes the payment and handles refunds. To ask for one, go to [reportaproblem.apple.com](https://reportaproblem.apple.com).
+
+**On Android:** Google takes the payment. Within 48 hours of buying, ask Google for a refund at [support.google.com/googleplay](https://support.google.com/googleplay/answer/15574897). After that, email us.
+
+If a purchase is refunded, Pro is locked again. You keep the tasks, collections and notes you already have.
 
 ## Your tasks and notes
 
-What you write in PolyList is yours. It stays on your devices and in your own iCloud, where we can't see it. That also means we can't recover it for you, so export a copy from Settings if you'd be sorry to lose it. The [privacy policy](/polylist/privacy/) has the details.
+What you write in PolyList is yours. It stays on your devices and in your own iCloud or Google backup, where we can't see it. That also means we can't recover it for you, so export a copy or save a backup file from Settings if you'd be sorry to lose it. The [privacy policy](/polylist/privacy/) has the details.
 
 ## Reminders
 
