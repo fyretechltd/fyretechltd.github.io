@@ -9,9 +9,14 @@
   <style>
 {% include style.css %}
   </style>
+  {% if page.favicon %}
+  <link rel="icon" href="{{ page.favicon }}" type="image/png">
+  <link rel="apple-touch-icon" href="{{ page.favicon }}">
+  {% else %}
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  {% endif %}
 </head>
 <body>
 {% include header.html %}
