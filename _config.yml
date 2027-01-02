@@ -7,3 +7,14 @@ markdown: kramdown
 
 exclude:
   - README.md
+
+# Settings for every page in polylist/, so they survive when its files are replaced.
+defaults:
+  - scope:
+      path: "polylist"
+    values:
+      favicon: /polylist/icon.png
+  - scope:
+      path: "polylist/index.html"
+    values:
+      tab_title: "PolyList: Daily To-Do List & Task Planner"
